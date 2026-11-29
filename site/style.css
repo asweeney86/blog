@@ -1,0 +1,230 @@
+/* Catppuccin Mocha */
+:root {
+  color-scheme: dark;
+  --crust: #11111b;
+  --mantle: #181825;
+  --bg: #1e1e2e;
+  --surface: #313244;
+  --text: #cdd6f4;
+  --muted: #a6adc8;
+  --border: #45475a;
+  --border-hover: #cba6f7;
+  --code-bg: #181825;
+  --accent: #cba6f7;
+  --teal: #94e2d5;
+  --lavender: #b4befe;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.centered {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+}
+
+.bio {
+  width: 100%;
+  max-width: 540px;
+  padding-bottom: 6vh;
+  text-align: center;
+}
+
+.bio h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--lavender);
+}
+
+.bio p {
+  margin: 0 0 1.75rem;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
+.links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+}
+
+.link-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--lavender);
+  transform: translateY(-1px);
+}
+
+.link-btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+/* Archived article layout */
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.article-nav {
+  margin-bottom: 2.5rem;
+}
+
+.article-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.article-nav a:hover {
+  color: var(--lavender);
+}
+
+.article-header {
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--surface);
+}
+
+.article-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--lavender);
+}
+
+.article-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.article h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--teal);
+}
+
+.article h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.article h4 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--subtext1, #bac2de);
+}
+
+.article p {
+  margin: 0 0 1.15rem;
+}
+
+.article a {
+  color: var(--teal);
+  text-decoration-color: rgba(148, 226, 213, 0.45);
+  text-underline-offset: 3px;
+}
+
+.article a:hover {
+  text-decoration-color: var(--teal);
+}
+
+.article ul,
+.article ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.article li {
+  margin-bottom: 0.35rem;
+}
+
+.article li > ol,
+.article li > ul {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.article code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background: var(--surface);
+  color: #f5c2e7;
+  padding: 0.15em 0.38em;
+  border-radius: 4px;
+}
+
+.article pre {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--code-bg);
+  border: 1px solid var(--surface);
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+.article pre code {
+  background: none;
+  color: var(--text);
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.84rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-btn {
+    transition: none;
+  }
+}
