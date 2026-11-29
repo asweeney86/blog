@@ -330,8 +330,8 @@
           baseAlpha: 0.56 + Math.random() * 0.34,
           phase: Math.random() * Math.PI * 2,
           spin: (Math.random() < 0.5 ? -1 : 1) * (0.04 + Math.random() * 0.09),
-          stiff: 0.009 + Math.random() * 0.007,
-          damp: 0.905 + Math.random() * 0.025
+          stiff: 0.014 + Math.random() * 0.009,
+          damp: 0.895 + Math.random() * 0.025
         };
       }
 
@@ -485,10 +485,10 @@
         const pointerSpeed = Math.hypot(pointer.vx, pointer.vy);
         const webCandidates = [];
 
-        // Smooth ease-in after a resize explosion so particles drift back unhurriedly
-        const gatherElapsed = gatherStart ? Math.min(1, (now - gatherStart) / 3600) : 1;
+        // Smooth ease-in after load or resize explosion so particles gather gracefully
+        const gatherElapsed = gatherStart ? Math.min(1, (now - gatherStart) / 2200) : 1;
         const gatherEase = gatherElapsed < 1
-          ? 0.14 + 0.86 * (gatherElapsed * gatherElapsed)
+          ? 0.2 + 0.8 * (gatherElapsed * gatherElapsed)
           : 1;
 
         for (let idx = 0; idx < particles.length; idx++) {
