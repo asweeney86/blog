@@ -1,239 +1,610 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>Andrew Sweeney</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sweeney</title>
+  <meta name="description" content="Andrew Sweeney. Currently at Netflix; previously co-founded Waybridge and Scope3.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Catppuccin Mocha */
+    :root {
+      --crust: #11111b;
+      --mantle: #181825;
+      --base: #1e1e2e;
+      --surface0: #313244;
+      --surface1: #45475a;
+      --subtext0: #a6adc8;
+      --text: #cdd6f4;
+      --mauve: #cba6f7;
+      --peach: #fab387;
+      --pink: #f5c2e7;
+    }
 
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+    html {
+      background: var(--crust);
+      -webkit-text-size-adjust: 100%;
+    }
 
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--crust);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.5rem 3rem;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-<meta name="author" content="Andrew Sweeney" />
-  <meta name="description" content="Blog about computers and stuff" />
-  <meta name="keywords" content="Programming, Nerd, Sweeney" />
+    #swarm {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: none;
+    }
 
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      pointer-events: none;
+      padding-bottom: 3vh;
+    }
 
+    .wordmark-slot {
+      width: 100%;
+      height: clamp(115px, 21vw, 195px);
+      margin: 0 auto 1.25rem;
+    }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
 
+    .bio {
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      font-size: clamp(0.98rem, 1.8vw, 1.0625rem);
+      line-height: 1.72;
+      color: var(--subtext0);
+      text-wrap: balance;
+      text-shadow: 0 2px 14px rgba(17, 17, 27, 0.9);
+      pointer-events: auto;
+    }
 
+    .bio a {
+      color: var(--text);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: rgba(166, 173, 200, 0.45);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
 
-<meta name="generator" content="Hugo 0.43" />
+    .bio a:hover {
+      color: var(--peach);
+      text-decoration-color: var(--peach);
+    }
 
+    .bio a:nth-of-type(even):hover {
+      color: var(--mauve);
+      text-decoration-color: var(--mauve);
+    }
 
-<link rel="canonical" href="http://andrewsweeney.net/" />
-<link href="http://andrewsweeney.net/index.xml" rel="alternate" type="application/rss+xml" title="Andrew Sweeney" />
-  <link href="http://andrewsweeney.net/index.xml" rel="feed" type="application/rss+xml" title="Andrew Sweeney" />
+    .links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      pointer-events: auto;
+    }
 
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--surface1);
+      background: rgba(30, 30, 46, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
 
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(49, 50, 68, 0.92);
+      border-color: var(--mauve);
+      color: var(--pink);
+      box-shadow: 0 0 24px rgba(203, 166, 247, 0.24);
+    }
 
+    .link-btn.linkedin:hover {
+      border-color: var(--peach);
+      color: var(--peach);
+      box-shadow: 0 0 24px rgba(250, 179, 135, 0.24);
+    }
 
+    .link-btn:focus-visible,
+    .bio a:focus-visible {
+      outline: 2px solid var(--mauve);
+      outline-offset: 3px;
+    }
 
-
-
-
-<link href="/dist/even.min.css?v=3.0.1" rel="stylesheet">
-<link href="/lib/fancybox/jquery.fancybox-3.1.20.min.css" rel="stylesheet">
-
-
-
-
-<meta property="og:title" content="Andrew Sweeney" />
-<meta property="og:description" content="Blog about computers and stuff" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="http://andrewsweeney.net/" />
-
-
-
-<meta property="og:updated_time" content="2018-02-10T13:17:46-05:00"/>
-
-
-
-
-
-
-
-
-
-
-<meta itemprop="name" content="Andrew Sweeney">
-<meta itemprop="description" content="Blog about computers and stuff">
-
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Andrew Sweeney"/>
-<meta name="twitter:description" content="Blog about computers and stuff"/>
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
+    .link-btn svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
 <body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Andrew Sweeney</a>
-  </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item">Home</li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item">Archives</li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item">Tags</li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item">Categories</li>
+  <canvas id="swarm" aria-hidden="true"></canvas>
+
+  <main>
+    <h1 class="sr-only">sweeney</h1>
+    <div class="wordmark-slot" id="wordmark-slot" aria-hidden="true"></div>
+
+    <p class="bio">
+      I try to convince large piles of computers to cooperate. Currently at
+      <a href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer">Netflix</a>,
+      after earlier stops at
+      <a href="https://www.appnexus.com/" target="_blank" rel="noopener noreferrer">AppNexus</a>
+      and <a href="https://www.sandia.gov/" target="_blank" rel="noopener noreferrer">Sandia</a>.
+      Previously co&#8209;founded
+      <a href="https://waybridge.com/" target="_blank" rel="noopener noreferrer">Waybridge</a>
+      and <a href="https://scope3.com/" target="_blank" rel="noopener noreferrer">Scope3</a>,
+      and I occasionally help out other startups.
+    </p>
+
+    <nav class="links" aria-label="Links">
+      <a class="link-btn github" href="https://github.com/asweeney86" rel="me noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        GitHub
       </a>
-  </ul>
-</nav>
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Andrew Sweeney</a>
-</div>
+      <a class="link-btn linkedin" href="https://www.linkedin.com/in/andrewjsweeney/" rel="me noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </nav>
+  </main>
 
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <a class="menu-item-link" href="/">Home</a>
-      </li><li class="menu-item">
-        <a class="menu-item-link" href="/post/">Archives</a>
-      </li><li class="menu-item">
-        <a class="menu-item-link" href="/tags/">Tags</a>
-      </li><li class="menu-item">
-        <a class="menu-item-link" href="/categories/">Categories</a>
-      </li>
-  </ul>
-</nav>
-    </header>
+  <script>
+    (() => {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('swarm');
+      const slot = document.getElementById('wordmark-slot');
+      const ctx = canvas.getContext('2d');
 
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          
-  <section id="posts" class="posts">
-    
-    
-    
-      <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/llvm-to-wasm/">LLVM to WASM</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2018-02-10 </span>
-      <div class="post-category">
-          
-            <a href="/categories/webassembly/"> WebAssembly </a>
-          
-        </div>
-      
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      Quick Overview of WebAssembly Web assembly (WASM) is an assembly language that targets the JavaScript virtual machine. It can be run in both modern web browsers as well as other environments such as node or js. Although JavaScript might not be everyone’s favorite language its usage is omnipresent, and ton of time and effort has been put into making the underlying VM performant. WASM opens the doors to this VM allowing other languages to use it as their target environment.
-    </div>
-    <div class="read-more">
-      <a href="/post/llvm-to-wasm/" class="read-more-link">Read more..</a>
-    </div>
-  </div>
-</article>
+      // Catppuccin Mocha lava-lamp mood pairs (2-tone molten blends that shift slowly over time)
+      const MOODS = [
+        [[203, 166, 247], [250, 179, 135]], // Mauve & Peach
+        [[243, 139, 168], [249, 226, 175]], // Red/Coral & Warm Yellow
+        [[203, 166, 247], [137, 220, 235]], // Mauve & Sky
+        [[243, 139, 168], [148, 226, 213]]  // Coral & Teal
+      ];
 
-    
-  </section>
-  
-  <nav class="pagination">
-    
-    
-  </nav>
+      function mixRgb(a, b, f) {
+        return [
+          a[0] + (b[0] - a[0]) * f,
+          a[1] + (b[1] - a[1]) * f,
+          a[2] + (b[2] - a[2]) * f
+        ];
+      }
 
-        </div>
-        
-      </div>
-    </main>
+      // Smoothly evolving 2-color lava-lamp pair at time t (seconds)
+      function getMoodPair(t) {
+        const speed = 0.11; // ~9s per mood shift
+        const u = (t * speed) % MOODS.length;
+        const i = Math.floor(u);
+        const j = (i + 1) % MOODS.length;
+        const f = u - i;
+        const s = f * f * (3 - 2 * f);
+        return [
+          mixRgb(MOODS[i][0], MOODS[j][0], s),
+          mixRgb(MOODS[i][1], MOODS[j][1], s)
+        ];
+      }
 
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="mailto:asweeney86@gmail.com" class="iconfont icon-email" title="email"></a>
-      <a href="https://twitter.com/arexus" class="iconfont icon-twitter" title="twitter"></a>
-      <a href="https://www.linkedin.com/in/andrewjsweeney/" class="iconfont icon-linkedin" title="linkedin"></a>
-      <a href="https://github.com/asweeney86" class="iconfont icon-github" title="github"></a>
-  <a href="http://andrewsweeney.net/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
-</div>
+      // Organic 2D lava-blob color at position (x, y) and time t
+      function lavaColor(x, y, t, colA, colB, alpha) {
+        const wave = Math.sin(x * 0.009 + t * 0.75 + Math.cos(y * 0.014 - t * 0.5) * 1.4)
+                   + Math.cos((x * 0.0045 - y * 0.01) + t * 0.45);
+        const raw = Math.max(0, Math.min(1, 0.5 + wave * 0.46));
+        // S-curve sharpens molten pools so both Catppuccin tones pop distinctly
+        const f = raw * raw * (3 - 2 * raw);
+        const r = Math.round(colA[0] + (colB[0] - colA[0]) * f);
+        const g = Math.round(colA[1] + (colB[1] - colA[1]) * f);
+        const b = Math.round(colA[2] + (colB[2] - colA[2]) * f);
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
 
-<div class="copyright">
-  <span class="power-by">
-    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    Theme - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
+      let W = 0, H = 0;
+      let particles = [];
+      let dust = [];
+      let resizing = false;
+      let resizeEndTimer = null;
+      let gatherStart = 0;
 
-  
+      const pointer = {
+        x: -9999, y: -9999,
+        vx: 0, vy: 0,
+        active: false
+      };
 
-  <span class="copyright-year">
-    &copy; 
-    2018
-    <span class="heart">
-      <i class="iconfont icon-heart"></i>
-    </span>
-    <span class="author">Andrew Sweeney</span>
-  </span>
-</div>
-    </footer>
+      function drawTrackedWord(octx, word, cx, cy, fontSize, tracking) {
+        const chars = [...word];
+        const widths = chars.map((ch) => octx.measureText(ch).width);
+        const totalW = widths.reduce((a, b) => a + b, 0) + tracking * (chars.length - 1);
+        let x = cx - totalW / 2;
+        octx.textAlign = 'left';
+        octx.textBaseline = 'middle';
+        for (let i = 0; i < chars.length; i++) {
+          octx.fillText(chars[i], x, cy);
+          x += widths[i] + tracking;
+        }
+        return { left: cx - totalW / 2, width: totalW };
+      }
 
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
-  </div>
-  
-<script src="/lib/highlight/highlight.pack.js?v=20171001"></script><script type="text/javascript" src="/lib/jquery/jquery-3.2.1.min.js"></script>
-  <script type="text/javascript" src="/lib/slideout/slideout-1.0.1.min.js"></script>
-  <script type="text/javascript" src="/lib/fancybox/jquery.fancybox-3.1.20.min.js"></script>
-<script type="text/javascript" src="/dist/even.min.js?v=3.0.1"></script>
+      function computeWordTargets() {
+        const rect = slot.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height * 0.54;
 
+        const off = document.createElement('canvas');
+        const octx = off.getContext('2d');
+        off.width = W;
+        off.height = H;
 
-<script>
-var doNotTrack = false;
-if (!doNotTrack) {
-	window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date;
-	ga('create', 'UA-35925853-3', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
-<script async src='https://www.google-analytics.com/analytics.js'></script>
+        // Softer, lighter weight so "sweeney" feels airy and delicate instead of heavy
+        let fontSize = Math.min(Math.max(48, W * 0.145), 144);
+        let tracking = fontSize * 0.08;
+        octx.fillStyle = '#fff';
+        octx.font = `600 ${fontSize}px "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif`;
 
+        const maxWordW = W - 40;
+        const probeW = [...'sweeney'].reduce((s, ch) => s + octx.measureText(ch).width, 0) + tracking * 6;
+        if (probeW > maxWordW) {
+          fontSize *= maxWordW / probeW;
+          tracking = fontSize * 0.08;
+          octx.font = `600 ${fontSize}px "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif`;
+        }
 
+        const { left, width: textW } = drawTrackedWord(octx, 'sweeney', cx, cy, fontSize, tracking);
 
+        const data = octx.getImageData(0, 0, W, H).data;
+        const step = fontSize < 85 ? 4 : 5;
+        const targets = [];
 
+        const minY = Math.max(0, Math.floor(cy - fontSize * 0.75));
+        const maxY = Math.min(H - 1, Math.ceil(cy + fontSize * 0.75));
+        const minX = Math.max(0, Math.floor(left - 16));
+        const maxX = Math.min(W - 1, Math.ceil(left + textW + 16));
 
+        for (let y = minY; y <= maxY; y += step) {
+          for (let x = minX; x <= maxX; x += step) {
+            if (data[(y * W + x) * 4 + 3] > 145) {
+              targets.push({
+                hx: x + (Math.random() - 0.5) * step * 0.55,
+                hy: y + (Math.random() - 0.5) * step * 0.55
+              });
+            }
+          }
+        }
+        return targets;
+      }
 
+      function makeParticle(hx, hy, x, y, vx = 0, vy = 0) {
+        return {
+          hx, hy, x, y, vx, vy,
+          r: 1.05 + Math.random() * 1.25,
+          baseAlpha: 0.56 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2,
+          spin: (Math.random() < 0.5 ? -1 : 1) * (0.04 + Math.random() * 0.09),
+          stiff: 0.009 + Math.random() * 0.007,
+          damp: 0.905 + Math.random() * 0.025
+        };
+      }
 
+      function initParticles() {
+        const targets = computeWordTargets();
+        particles = targets.map(({ hx, hy }) => {
+          if (reduced) return makeParticle(hx, hy, hx, hy);
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 10;
+          return makeParticle(
+            hx, hy,
+            Math.random() * W,
+            Math.random() * H,
+            Math.cos(angle) * speed,
+            Math.sin(angle) * speed
+          );
+        });
+        gatherStart = performance.now();
+
+        dust = Array.from({ length: 34 }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -0.08 - Math.random() * 0.18,
+          r: 0.9 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      // Seamlessly reassign existing wildly-flying particles to the new post-resize letter positions
+      function retargetParticles() {
+        const targets = computeWordTargets();
+        const next = [];
+        for (let i = 0; i < targets.length; i++) {
+          const { hx, hy } = targets[i];
+          if (i < particles.length) {
+            const p = particles[i];
+            p.hx = hx;
+            p.hy = hy;
+            next.push(p);
+          } else {
+            const a = Math.random() * Math.PI * 2;
+            const sp = 6 + Math.random() * 12;
+            next.push(makeParticle(
+              hx, hy,
+              Math.random() * W,
+              Math.random() * H,
+              Math.cos(a) * sp,
+              Math.sin(a) * sp
+            ));
+          }
+        }
+        particles = next;
+      }
+
+      function syncCanvasSize() {
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        W = innerWidth;
+        H = innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#11111b';
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      function explodeParticles(initialBlast) {
+        const cx = W / 2;
+        const cy = H / 2;
+        for (const p of particles) {
+          if (initialBlast) {
+            // Big crazy explosion outward + random wild angle scatter
+            const outAngle = Math.atan2(p.y - cy, p.x - cx);
+            const angle = outAngle + (Math.random() - 0.5) * 2.4;
+            const speed = 12 + Math.random() * 24;
+            p.vx = Math.cos(angle) * speed;
+            p.vy = Math.sin(angle) * speed;
+          } else {
+            // Keep fueling chaotic pinball energy while user is still dragging resize
+            const angle = Math.random() * Math.PI * 2;
+            const kick = 3 + Math.random() * 8;
+            p.vx += Math.cos(angle) * kick;
+            p.vy += Math.sin(angle) * kick;
+          }
+          // Clamp inside updated bounds so particles visibly bounce around the new window
+          p.x = Math.max(4, Math.min(W - 4, p.x));
+          p.y = Math.max(4, Math.min(H - 4, p.y));
+        }
+      }
+
+      function handleResize() {
+        syncCanvasSize();
+        if (reduced) {
+          retargetParticles();
+          draw(0);
+          return;
+        }
+        const firstEvent = !resizing;
+        resizing = true;
+        explodeParticles(firstEvent);
+
+        clearTimeout(resizeEndTimer);
+        resizeEndTimer = setTimeout(() => {
+          retargetParticles();
+          gatherStart = performance.now();
+          resizing = false;
+        }, 280);
+      }
+
+      addEventListener('pointermove', (e) => {
+        const nx = e.clientX;
+        const ny = e.clientY;
+        if (pointer.active) {
+          pointer.vx = Math.max(-36, Math.min(36, (nx - pointer.x) * 0.7 + pointer.vx * 0.3));
+          pointer.vy = Math.max(-36, Math.min(36, (ny - pointer.y) * 0.7 + pointer.vy * 0.3));
+        }
+        pointer.x = nx;
+        pointer.y = ny;
+        pointer.active = true;
+      });
+
+      addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      function draw(now) {
+        const t = now * 0.001;
+        const [colA, colB] = getMoodPair(t);
+
+        ctx.fillStyle = reduced ? '#11111b' : 'rgba(17, 17, 27, 0.26)';
+        ctx.fillRect(0, 0, W, H);
+
+        // Ambient lava dust drifting softly upward
+        for (const d of dust) {
+          if (!reduced) {
+            d.x = (d.x + d.vx + W) % W;
+            d.y = (d.y + d.vy + H) % H;
+          }
+          const a = (0.14 + 0.2 * (0.5 + 0.5 * Math.sin(t * 1.3 + d.phase))).toFixed(3);
+          ctx.fillStyle = lavaColor(d.x, d.y, t, colA, colB, a);
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Compact directional brush: pushes particles in the direction you move,
+        // without carving a giant circular hole
+        const brushR = 82;
+        const pointerSpeed = Math.hypot(pointer.vx, pointer.vy);
+        const webCandidates = [];
+
+        // Smooth ease-in after a resize explosion so particles drift back unhurriedly
+        const gatherElapsed = gatherStart ? Math.min(1, (now - gatherStart) / 3600) : 1;
+        const gatherEase = gatherElapsed < 1
+          ? 0.14 + 0.86 * (gatherElapsed * gatherElapsed)
+          : 1;
+
+        for (let idx = 0; idx < particles.length; idx++) {
+          const p = particles[idx];
+
+          if (!reduced) {
+            if (resizing) {
+              // Wild chaotic flight + curving spin + bouncing off the resizing window walls
+              const cos = Math.cos(p.spin);
+              const sin = Math.sin(p.spin);
+              const rvx = p.vx * cos - p.vy * sin;
+              const rvy = p.vx * sin + p.vy * cos;
+              p.vx = rvx * 0.988;
+              p.vy = rvy * 0.988;
+              p.x += p.vx;
+              p.y += p.vy;
+
+              if (p.x < 4) { p.x = 4; p.vx = Math.abs(p.vx) * 0.92; }
+              else if (p.x > W - 4) { p.x = W - 4; p.vx = -Math.abs(p.vx) * 0.92; }
+              if (p.y < 4) { p.y = 4; p.vy = Math.abs(p.vy) * 0.92; }
+              else if (p.y > H - 4) { p.y = H - 4; p.vy = -Math.abs(p.vy) * 0.92; }
+            } else {
+              // Soft floating breath
+              const bx = p.hx + Math.sin(t * 1.15 + p.phase) * 0.95;
+              const by = p.hy + Math.cos(t * 0.95 + p.phase) * 0.95;
+
+              const k = p.stiff * gatherEase;
+              p.vx += (bx - p.x) * k;
+              p.vy += (by - p.y) * k;
+
+              if (pointer.active) {
+                const dx = p.x - pointer.x;
+                const dy = p.y - pointer.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < brushR && dist > 0.1) {
+                  const f = 1 - dist / brushR;
+                  const smooth = f * f;
+
+                  // Push particles directly in the direction your cursor is moving
+                  p.vx += pointer.vx * smooth * 0.55;
+                  p.vy += pointer.vy * smooth * 0.55;
+
+                  // Very subtle local cushion only right under the tip so it feels tactile, not cratered
+                  if (dist < 34) {
+                    const cf = 1 - dist / 34;
+                    const nx = dx / dist;
+                    const ny = dy / dist;
+                    p.vx += nx * cf * 0.85;
+                    p.vy += ny * cf * 0.85;
+                  }
+
+                  if (pointerSpeed > 0.8 && (idx % 3 === 0) && webCandidates.length < 34) {
+                    webCandidates.push(p);
+                  }
+                }
+              }
+
+              p.vx *= p.damp;
+              p.vy *= p.damp;
+              p.x += p.vx;
+              p.y += p.vy;
+            }
+          }
+
+          const speed = Math.hypot(p.vx, p.vy);
+          const twinkle = 0.08 * Math.sin(t * 1.8 + p.phase);
+          const alpha = Math.min(0.96, p.baseAlpha + twinkle + speed * 0.05).toFixed(3);
+
+          ctx.fillStyle = lavaColor(p.x, p.y, t, colA, colB, alpha);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r + Math.min(1.1, speed * 0.07), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Delicate threads only between actively brushed particles
+        if (webCandidates.length > 1) {
+          ctx.lineWidth = 0.75;
+          for (let i = 0; i < webCandidates.length; i++) {
+            const a = webCandidates[i];
+            for (let j = i + 1; j < webCandidates.length; j++) {
+              const b = webCandidates[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 46) {
+                const alpha = ((1 - d / 46) * 0.36).toFixed(3);
+                ctx.strokeStyle = lavaColor(a.x, a.y, t, colA, colB, alpha);
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        pointer.vx *= 0.76;
+        pointer.vy *= 0.76;
+
+        if (!reduced) requestAnimationFrame(draw);
+      }
+
+      syncCanvasSize();
+      initParticles();
+      if (reduced) draw(0);
+
+      addEventListener('resize', handleResize);
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (!resizing) retargetParticles();
+          if (reduced) draw(0);
+        });
+      }
+
+      if (!reduced) requestAnimationFrame(draw);
+    })();
+  </script>
 </body>
 </html>
